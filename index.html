@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7f4">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Pas à Pas">
+  <meta name="description" content="Assistance visuelle avec analyse Python de la caméra et annonces vocales en français.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/app-192.png">
+  <link rel="apple-touch-icon" href="/icons/app-192.png">
+  <title>Pas à Pas · Assistance à la mobilité</title>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <aside class="sidebar">
+    <a class="brand" href="#assistance">
+      <span class="brand-icon" data-icon="footprints"></span>
+      <span>Pas à Pas<span class="brand-subtitle">Assistant de mobilité</span></span>
+    </a>
+    <nav class="navigation" aria-label="Navigation principale">
+      <span class="nav-heading">ESPACE DE MOBILITÉ</span>
+      <a href="#assistance" data-view="assistance"><span data-icon="scan-line"></span>Assistance</a>
+      <a href="#historique" data-view="historique"><span data-icon="history"></span>Historique</a>
+      <a href="#reglages" data-view="reglages"><span data-icon="settings"></span>Réglages</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <button id="install" type="button" class="install-button"><span data-icon="smartphone"></span>Installer l’application<span data-icon="arrow-up-right"></span></button>
+      <div class="local-card"><span class="local-icon" data-icon="shield-check"></span><div><strong>Confidentialité</strong><p>Le serveur analyse les images sans les enregistrer.</p></div></div>
+    </div>
+  </aside>
+
+  <main id="main" tabindex="-1">
+    <section id="view-assistance" aria-labelledby="assistance-title">
+      <header class="page-heading">
+        <div>
+          <h1 id="assistance-title" tabindex="-1">Assistance à la mobilité</h1>
+          <p>Repérez les obstacles et les repères urbains autour de vous.</p>
+        </div>
+        <span class="privacy-pill"><span data-icon="shield-check"></span> Analyse Python</span>
+      </header>
+      <div class="dashboard">
+        <section class="card vision-card" aria-labelledby="camera-title">
+          <header class="card-header">
+            <div class="card-heading">
+              <span class="section-icon" data-icon="scan-line"></span>
+              <div><h2 id="camera-title">Vision assistée</h2><p id="camera-caption">Aperçu des détections de la caméra</p></div>
+            </div>
+            <span id="camera-chip" class="chip"><span></span> Mode démo</span>
+          </header>
+          <div class="camera-frame" id="camera-frame" data-mode="demo">
+            <div id="media">
+              <img id="demo-image" src="/scene.webp" alt="Scène de démonstration dans une rue, avec un passage piéton, un véhicule et une personne." width="1280" height="720">
+              <video id="video" muted autoplay playsinline hidden aria-label="Flux de la caméra"></video>
+              <div id="boxes" aria-hidden="true"></div>
+            </div>
+            <div class="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="frame-tag"><span data-icon="camera"></span> <span id="frame-label">Scène d’exemple</span></div>
+            <div id="camera-overlay" hidden>
+              <span data-icon="camera"></span>
+              <p id="camera-overlay-text"></p>
+            </div>
+          </div>
+          <div class="vision-controls">
+            <button type="button" id="camera-button" class="primary" aria-describedby="capture-note"><span data-icon="video"></span><span id="camera-button-text">Activer la caméra</span></button>
+            <button type="button" id="audio-button" class="secondary" aria-label="Annonces vocales" aria-pressed="true"><span data-icon="volume-2"></span><span id="audio-button-text">Voix activée</span></button>
+          </div>
+          <p id="capture-note" class="capture-note">En direct, des images sont envoyées au serveur Python sans être enregistrées.</p>
+          <p id="camera-error" class="error" role="alert" hidden></p>
+          <p id="camera-status" role="status" class="sr-only"></p>
+        </section>
+
+        <section class="card detections-card" aria-labelledby="detections-title">
+          <header class="card-header">
+            <div class="card-heading"><span class="section-icon" data-icon="list-filter"></span><div><h2 id="detections-title">Détections</h2><p id="detections-caption">Scène de démonstration</p></div></div>
+            <span id="count" class="count" aria-label="3 détections">3</span>
+          </header>
+          <ul class="detections" id="detections"></ul>
+          <div class="detections-footer">
+            <button type="button" id="repeat-button" class="secondary"><span data-icon="audio-lines"></span>Écouter les détections</button>
+            <p id="voice-status" role="status" class="sr-only"></p>
+          </div>
+        </section>
+      </div>
+      <div class="notice"><span data-icon="info"></span><p><strong>Aide complémentaire.</strong> Gardez vos aides habituelles. Une détection ne permet pas de décider si vous pouvez traverser.</p></div>
+    </section>
+
+    <section id="view-historique" hidden aria-labelledby="history-title">
+      <header class="page-heading"><div><h1 id="history-title" tabindex="-1">Historique</h1><p>Retrouvez les détections de votre session en cours.</p></div></header>
+      <section class="card detail-card">
+        <header class="card-header"><div class="card-heading"><span class="section-icon" data-icon="history"></span><div><h2>Détections récentes</h2><p>Historique effacé à la fermeture de la page</p></div></div><button id="clear" class="secondary" type="button" disabled><span data-icon="trash-2"></span>Effacer</button></header>
+        <ul id="history-list" class="detections"></ul>
+        <div id="history-empty" class="empty"><span data-icon="history"></span><strong>Aucune détection enregistrée</strong><p>Les détections de la caméra apparaîtront ici.</p><a class="secondary" href="#assistance">Aller à l’assistance</a></div>
+      </section>
+      <p role="status" id="history-status" class="sr-only"></p>
+    </section>
+
+    <section id="view-reglages" hidden aria-labelledby="settings-title">
+      <header class="page-heading"><div><h1 id="settings-title" tabindex="-1">Réglages</h1><p>Adaptez les annonces et l’affichage à vos besoins.</p></div></header>
+      <section class="card detail-card">
+        <header class="card-header"><div class="card-heading"><span class="section-icon" data-icon="volume-2"></span><div><h2>Annonces vocales</h2><p>Alertes et synthèse vocale en français</p></div></div></header>
+        <div class="setting"><label for="speech-setting"><strong>Annonces automatiques</strong><span>Lire les nouvelles détections confirmées.</span></label><input id="speech-setting" type="checkbox" role="switch"></div>
+        <div class="setting range-setting"><label for="rate-setting"><strong>Vitesse de la voix</strong><span>Ralentir ou accélérer la lecture.</span></label><div><input id="rate-setting" type="range" min="0.7" max="1.3" step="0.1"><output id="rate-value" for="rate-setting"></output></div></div>
+        <div class="setting"><label for="haptic-setting"><strong>Vibrations</strong><span>Signaler les obstacles au centre de l’image, si l’appareil le permet.</span></label><input id="haptic-setting" type="checkbox" role="switch"></div>
+        <div class="setting"><button type="button" id="test-voice" class="secondary"><span data-icon="play"></span>Tester la voix</button><p role="status" id="voice-test-status" class="sr-only"></p></div>
+      </section>
+      <section class="card detail-card">
+        <header class="card-header"><div class="card-heading"><span class="section-icon" data-icon="scan-line"></span><div><h2>Affichage</h2><p>Présentation des repères dans l’image</p></div></div></header>
+        <div class="setting"><label for="boxes-setting"><strong>Cadres de détection</strong><span>Afficher les contours des éléments détectés.</span></label><input id="boxes-setting" type="checkbox" role="switch"></div>
+      </section>
+    </section>
+    <div class="mobile-install"><button id="mobile-install" type="button" class="install-button"><span data-icon="smartphone"></span>Installer l’application<span data-icon="arrow-up-right"></span></button></div>
+  </main>
+
+  <dialog id="install-dialog" aria-labelledby="install-title">
+    <div class="dialog-heading"><span class="section-icon" data-icon="smartphone"></span><h2 id="install-title">Installer Pas à Pas</h2><form method="dialog"><button class="icon-button" aria-label="Fermer"><span data-icon="x"></span></button></form></div>
+    <p id="install-state" role="status" hidden></p>
+    <div id="install-instructions">
+      <h3>Sur Android</h3><p>Dans Chrome, ouvrez le menu ⋮, puis choisissez <strong>Installer l’application</strong> ou <strong>Ajouter à l’écran d’accueil</strong>.</p>
+      <h3>Sur iPhone</h3><p>Dans Safari, touchez le bouton <strong>Partager</strong>, puis <strong>Sur l’écran d’accueil</strong>. Activez l’option <strong>Ouvrir comme app web</strong> si elle s’affiche, puis touchez <strong>Ajouter</strong>.</p>
+    </div>
+  </dialog>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
